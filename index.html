@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurelia Fine Jewellery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a href="#" class="logo">Aurelia</a>
+  <nav><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#care">Promise</a></nav>
+  <div class="actions">
+    <button id="wishBtn" aria-label="Wishlist">♡ <span id="wishCount">0</span></button>
+    <button id="cartBtn" aria-label="Open cart">Bag <span id="cartCount">0</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Jewellery made to be worn every day, and kept for life.</h1>
+    <p>Hand-set diamonds, sapphires and emeralds in recycled 18k gold. Free insured delivery on every order.</p>
+    <a class="btn" href="#shop">Shop the collection</a>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 400 400" class="ring">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dca0"/><stop offset=".5" stop-color="#c8a45c"/><stop offset="1" stop-color="#8a6b2c"/></linearGradient>
+        <linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#9fd0ff"/><stop offset="1" stop-color="#4b7bd6"/></linearGradient>
+      </defs>
+      <circle cx="200" cy="250" r="105" fill="none" stroke="url(#g)" stroke-width="22"/>
+      <circle cx="200" cy="250" r="105" fill="none" stroke="#0e1424" stroke-opacity=".25" stroke-width="2"/>
+      <polygon points="200,70 245,110 200,170 155,110" fill="url(#d)"/>
+      <polygon points="155,110 245,110 200,170" fill="#fff" fill-opacity=".25"/>
+      <polygon points="200,70 222,110 178,110" fill="#fff" fill-opacity=".5"/>
+      <g class="spark"><path d="M320 80l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#f3dca0"/><path d="M80 150l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff"/></g>
+    </svg>
+  </div>
+</section>
+
+<section class="strip"><span>Recycled 18k gold</span><span>Conflict-free stones</span><span>30-day returns</span><span>Lifetime polish</span></section>
+
+<section id="shop" class="shop">
+  <div class="shop-head">
+    <h2>The collection</h2>
+    <div class="tools">
+      <input id="search" type="search" placeholder="Search rings, pearls, gold…" aria-label="Search products">
+      <select id="sort" aria-label="Sort"><option value="feat">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+    </div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="story" class="story">
+  <h2>Cut slowly, set by hand.</h2>
+  <p>Every Aurelia piece is made by a small workshop in Jaipur, where stone setters have worked for three generations. We buy fewer stones and choose them one at a time, so the jewellery you receive looks like the photograph and wears like a heirloom.</p>
+</section>
+
+<section id="care" class="promise">
+  <div><h3>Insured delivery</h3><p>Tracked, signed for, and covered until it is on your hand.</p></div>
+  <div><h3>Free resizing</h3><p>Rings can be resized once within 60 days at no charge.</p></div>
+  <div><h3>Certified stones</h3><p>Diamonds and gemstones arrive with their grading certificate.</p></div>
+</section>
+
+<footer>
+  <form id="news"><label for="email">Get first access to new pieces</label><div><input id="email" type="email" placeholder="you@example.com" required><button class="btn">Subscribe</button></div></form>
+  <p>© 2026 Aurelia Fine Jewellery</p>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <div class="drawer-head"><h3>Your bag</h3><button id="closeCart" aria-label="Close">✕</button></div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="drawer-foot"><div class="total"><span>Total</span><strong id="total">₹0</strong></div><button class="btn full" id="checkoutBtn">Checkout</button></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <form id="checkoutForm">
+    <h3>Delivery details</h3>
+    <input name="name" placeholder="Full name" required>
+    <input name="email" type="email" placeholder="Email" required>
+    <input name="address" placeholder="Address" required>
+    <div class="row"><input name="city" placeholder="City" required><input name="pin" placeholder="PIN code" pattern="[0-9]{6}" required></div>
+    <button class="btn full">Place order</button>
+    <button type="button" class="link" id="cancelCheckout">Back to bag</button>
+  </form>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
